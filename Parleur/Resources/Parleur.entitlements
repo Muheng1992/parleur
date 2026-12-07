@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- WHY: Hardened runtime + 麥克風存取一定要這個 entitlement，否則
+	     AVAudioEngine 會 silent fail，連系統 prompt 都不跳，user 在
+	     Privacy & Security → 麥克風 list 裡也看不到這個 app。 -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+</dict>
+</plist>

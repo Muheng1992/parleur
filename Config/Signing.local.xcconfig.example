@@ -1,0 +1,5 @@
+// 複製成 Config/Signing.local.xcconfig（已 gitignore）後填入自己的憑證。
+// 查詢可用憑證：security find-identity -v -p codesigning
+
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_IDENTITY = Apple Development: Your Name (XXXXXXXXXX)

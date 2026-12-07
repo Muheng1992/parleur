@@ -1,0 +1,16 @@
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+dist/
+.DS_Store
+.claude/
+
+# ⚠️ 機密 / 個人設定 — 絕對不能 commit
+# 開發用 API key（scripts/sync-llm-keys.sh 產生）
+Parleur/Resources/LLMKeys.plist
+# 個人簽章憑證設定
+Config/Signing.local.xcconfig
+*.env
+.env*

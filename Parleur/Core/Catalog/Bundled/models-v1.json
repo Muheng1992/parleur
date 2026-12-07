@@ -1,0 +1,51 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "providers": [
+    {
+      "default_model_id": "claude-haiku-5-5",
+      "display_name": "Anthropic",
+      "id": "anthropic",
+      "models": [
+        {
+          "context_window": 200000,
+          "deprecated": false,
+          "display_name": "Claude Haiku 5.5",
+          "id": "claude-haiku-5-5",
+          "input_price_per_mtok_usd": 1,
+          "output_price_per_mtok_usd": 5
+        }
+      ]
+    },
+    {
+      "default_model_id": "gpt-5-mini",
+      "display_name": "OpenAI",
+      "id": "openai",
+      "models": [
+        {
+          "context_window": 128000,
+          "deprecated": false,
+          "display_name": "GPT-5 mini",
+          "id": "gpt-5-mini",
+          "input_price_per_mtok_usd": 0.15,
+          "output_price_per_mtok_usd": 0.6
+        }
+      ]
+    },
+    {
+      "default_model_id": "gemini-2.5-flash-lite",
+      "display_name": "Gemini",
+      "id": "gemini",
+      "models": [
+        {
+          "context_window": 1000000,
+          "deprecated": false,
+          "display_name": "Gemini 2.5 Flash-Lite",
+          "id": "gemini-2.5-flash-lite",
+          "input_price_per_mtok_usd": 0.075,
+          "output_price_per_mtok_usd": 0.3
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

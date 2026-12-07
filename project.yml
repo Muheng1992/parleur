@@ -1,0 +1,123 @@
+name: Parleur
+options:
+  bundleIdPrefix: com.muheng.parleur
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  # WHY: explicit base locale so `Localizable.xcstrings` knows which language
+  # is the source-of-truth. Runtime language switching is driven by
+  # `.environment(\.locale, ...)` from `UIPrefs` — see Core/L10n/UILang.swift.
+  developmentRegion: en
+
+# 簽章設定在 Config/Signing.xcconfig（預設 ad-hoc），
+# 個人憑證放 gitignored 的 Config/Signing.local.xcconfig。
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    ENABLE_HARDENED_RUNTIME: YES
+
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: "2.0.0"
+  Defaults:
+    url: https://github.com/sindresorhus/Defaults
+    from: "8.0.0"
+  # WHY: WhisperKit 提供本地 Whisper 推理（M4 上 large-v3-turbo 約 500MB）。
+  # Fn 長按語音輸入需要在裝置上轉文字，再走既有 TranslationProvider 翻譯。
+  WhisperKit:
+    url: https://github.com/argmaxinc/WhisperKit
+    from: "0.10.0"
+
+targets:
+  Parleur:
+    type: application
+    platform: macOS
+    sources:
+      - path: Parleur
+        excludes:
+          - "Core/Catalog/Bundled/**"
+          - "Resources/LLMKeys.plist"
+          - "Resources/packs/**"
+      - path: Parleur/Core/Catalog/Bundled
+        buildPhase: resources
+        type: folder
+      # Keyword-trigger packs（關鍵字規則包），以資料夾形式打包成
+      # Parleur.app/Contents/Resources/packs/*.json。
+      - path: Parleur/Resources/packs
+        buildPhase: resources
+        type: folder
+    resources:
+      - path: Parleur/Resources/Assets.xcassets
+      - path: Parleur/Resources/Localizable.xcstrings
+    info:
+      path: Parleur/Resources/Info.plist
+      properties:
+        CFBundleName: Parleur
+        CFBundleDisplayName: Parleur
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSMinimumSystemVersion: "13.0"
+        NSHumanReadableCopyright: ""
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+        # WHY: Voice input feature 需要錄音權限。沒這條 macOS 不會 prompt
+        # 也不會給 AVAudioEngine 開麥，按 Fn 會悄悄失敗。
+        NSMicrophoneUsageDescription: "Parleur needs your microphone to transcribe what you say into translated text."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.muheng.parleur
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Parleur/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # App 層級強調色（Focus ring、選取、系統控制項）固定為灰色，
+        # 不跟隨使用者的系統強調色（預設藍）。
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: YES
+        # WHY: hardened runtime 開了，麥克風存取必須有這個 entitlement，
+        # 否則 AVAudioEngine silent fail（連授權 prompt 都不跳，app 不會
+        # 出現在 System Settings → Privacy → Microphone list 裡）。
+        CODE_SIGN_ENTITLEMENTS: Parleur/Resources/Parleur.entitlements
+        # 上面的 LLMKeys.plist 複製腳本需要寫入 build 產物目錄。
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    # 開發者自用：若存在 gitignored 的 LLMKeys.plist（scripts/sync-llm-keys.sh
+    # 產生）就複製進 App；不存在（一般 clone 下來的情況）就跳過。
+    postCompileScripts:
+      - name: Bundle dev API keys (optional)
+        basedOnDependencyAnalysis: false
+        script: |
+          SRC="${SRCROOT}/Parleur/Resources/LLMKeys.plist"
+          DST="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/LLMKeys.plist"
+          # 安全：只有 Debug 會打包 dev key；Release（DMG 發佈）一律不帶。
+          # 自用 Release 想帶 key：PARLEUR_BUNDLE_DEV_KEYS=1 xcodebuild ...
+          if [ "$CONFIGURATION" != "Debug" ] && [ "${PARLEUR_BUNDLE_DEV_KEYS:-0}" != "1" ]; then
+            rm -f "$DST"
+          elif [ -f "$SRC" ]; then
+            cp "$SRC" "$DST"
+            echo "Bundled dev API keys from LLMKeys.plist"
+          else
+            rm -f "$DST"
+          fi
+    dependencies:
+      - package: KeyboardShortcuts
+      - package: Defaults
+      - package: WhisperKit
+
+  ParleurTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: ParleurTests
+    dependencies:
+      - target: Parleur
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.muheng.parleur.tests
+        GENERATE_INFOPLIST_FILE: YES

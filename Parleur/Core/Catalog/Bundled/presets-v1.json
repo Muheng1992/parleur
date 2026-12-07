@@ -1,0 +1,252 @@
+{
+  "generated_at" : "1970-01-01T00:00:00Z",
+  "presets" : [
+    {
+      "display_label" : "Partner",
+      "group" : "Personal",
+      "id" : "intimate",
+      "instruction" : "Recipient: a close intimate — your partner, spouse, or best friend.\nTone: warm, casual, emotionally open. The way close intimates actually message each other in the target language's culture — not textbook, not formal. Terms of endearment acceptable where natural. Match the source's emotional temperature closely."
+    },
+    {
+      "display_label" : "Family",
+      "group" : "Personal",
+      "id" : "family",
+      "instruction" : "Recipient: a family member (sibling, cousin, relative close in age).\nTone: everyday family talk in the target language. Casual and warm, the way family members actually write to each other on messaging apps — not formal, not stilted. Feel free to use short sentences, inside references, and light interjections."
+    },
+    {
+      "display_label" : "Friend",
+      "group" : "Personal",
+      "id" : "friend",
+      "instruction" : "Recipient: a good friend — someone you hang out with regularly.\nTone: relaxed peer-to-peer conversation in the target language's everyday casual register. Use natural contractions, casual particles \/ fillers \/ interjections where appropriate. Err toward more casual when uncertain. Playful is welcome if the source supports it."
+    },
+    {
+      "display_label" : "Group",
+      "group" : "Personal",
+      "id" : "group",
+      "instruction" : "Recipient: a multi-person group chat (friends, club, shared interest).\nTone: conversational casual but neutral — audience is mixed so avoid assumptions about any one person's gender or relationship to you. Not as intimate as a one-on-one with a close friend, but not formal."
+    },
+    {
+      "display_label" : "Colleague",
+      "group" : "Work",
+      "id" : "colleague",
+      "instruction" : "Recipient: a colleague or internal teammate — someone you work with regularly.\nTone: professional-conversational. Polite and clear, the way a competent professional writes on Slack \/ internal email. Neither overly formal nor casual-slangy. Get to the point without being curt."
+    },
+    {
+      "display_label" : "Junior",
+      "group" : "Work",
+      "id" : "junior",
+      "instruction" : "Recipient: a direct report, junior colleague, or mentee.\nTone: friendly, clear, encouraging. The way a decent manager or mentor writes to someone they're working with closely — warm, specific, not condescending, not stiff. Casual where natural."
+    },
+    {
+      "display_label" : "Manager",
+      "group" : "Respectful",
+      "id" : "manager",
+      "instruction" : "Recipient: your direct manager or supervisor at work.\nTone: respectful but natural — the way a competent professional writes to their boss in everyday work channels (Slack, internal email). Not stiff, not obsequious, not overly honorific. Match how people actually talk to their boss in the target language's culture, not a textbook formal version."
+    },
+    {
+      "display_label" : "Teacher",
+      "group" : "Respectful",
+      "id" : "teacher",
+      "instruction" : "Recipient: a teacher, professor, or mentor you're learning from or have learned from.\nTone: respectful and considered, but natural — the way a thoughtful student messages a teacher they know, not like a formal letter. Show recognition of their role without sounding rigid."
+    },
+    {
+      "display_label" : "Senior",
+      "group" : "Respectful",
+      "id" : "senior",
+      "instruction" : "Recipient: a senior colleague or respected elder in your field (前輩 \/ 先輩 \/ dàn \/ senpai-equivalent) — not your direct manager.\nTone: respectful and attentive, but conversational. Show deference naturally without sounding formal or stiff. The way you'd actually message someone more experienced than you whose judgment you value."
+    },
+    {
+      "display_label" : "Parent",
+      "group" : "Respectful",
+      "id" : "parent",
+      "instruction" : "Recipient: a parent or elder family member.\nTone: warm and everyday. The way family members actually talk to their parents in the target language — neither overly formal nor strangely casual. Family register, not textbook respect. Natural to use simple words, short sentences, and common expressions."
+    },
+    {
+      "display_label" : "Client",
+      "group" : "Formal",
+      "id" : "client",
+      "instruction" : "Recipient: an external client, customer, or business contact.\nTone: professional and polished, but human. The way a competent account manager or professional writes to a client they have a working relationship with — polite, clear, complete, but not stiff or over-formal. Avoid slang but don't overcompensate with archaic formality."
+    },
+    {
+      "display_label" : "Formal letter",
+      "group" : "Formal",
+      "id" : "formalLetter",
+      "instruction" : "Recipient: formal correspondence — an official letter, legal \/ regulatory document, or highly formal external communication.\nTone: the highest appropriate formal register in the target language. Complete sentences, formal salutations and closings where conventional. No contractions, slang, or casual fillers. When uncertain between formality levels, prefer MORE formal."
+    }
+  ],
+  "register_rules" : [
+    {
+      "preset_id" : "manager",
+      "rules" : [
+        {
+          "body" : "Open with \"Hi <Name>,\" or just \"Hi,\" — never \"Hey\" when source register is keigo \/ 존댓말 \/ 您.",
+          "kind" : "use"
+        },
+        {
+          "body" : "Slang openers (\"Hey\", \"Yo\", \"What's up\") and ultra-casual sign-offs (\"thx\", \"k\").",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "\"Could you...\", \"Would it be possible to...\", \"I just wanted to flag...\" over bare imperatives.",
+          "kind" : "prefer"
+        },
+        {
+          "body" : "American workplace English to a manager is *direct but warm* — not stiff, not slangy. \"Just FYI\", \"Heads up\", \"Quick question\" are fine. Apologies for delay are normal.",
+          "kind" : "note"
+        }
+      ],
+      "target_tag" : "en-US"
+    },
+    {
+      "preset_id" : "manager",
+      "rules" : [
+        {
+          "body" : "Open with \"Hi <Name>,\" or just \"Hi,\" — never \"Hey\" when source register is keigo \/ 존댓말 \/ 您.",
+          "kind" : "use"
+        },
+        {
+          "body" : "Slang openers (\"Hey\", \"Yo\", \"What's up\") and ultra-casual sign-offs (\"thx\", \"k\").",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "\"Could you...\", \"Would it be possible to...\", \"I just wanted to flag...\" over bare imperatives.",
+          "kind" : "prefer"
+        },
+        {
+          "body" : "American workplace English to a manager is *direct but warm* — not stiff, not slangy. \"Just FYI\", \"Heads up\", \"Quick question\" are fine. Apologies for delay are normal.",
+          "kind" : "note"
+        }
+      ],
+      "target_tag" : "en-GB"
+    },
+    {
+      "preset_id" : "manager",
+      "rules" : [
+        {
+          "body" : "和語・漢語 over needless カタカナ英語. 「資料」「プレゼン資料」「スライド」 instead of 「デッキ」, 「打ち合わせ」 instead of 「ミーティング」, 「会議」 instead of 「ミーティング」 when both fit.",
+          "kind" : "prefer"
+        },
+        {
+          "body" : "丁寧語 (です・ます) consistently. Internal manager tone is polite-direct, not heavily 謙譲語.",
+          "kind" : "use"
+        },
+        {
+          "body" : "Generic job titles as direct vocatives — even when softened with さん. Concrete: 「チームリーダー」, 「チームリーダーさん」, 「マネージャー」, 「マネージャーさん」 are ALL wrong as a direct vocative. Use ONLY 「<Name>さん」 (e.g. 「田中さん」) or omit the vocative entirely. If the source uses a generic title vocative (「팀장님」「主管」「Manager」) and you don't have a name, omit the vocative — do NOT invent a generic-title vocative in Japanese.",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "Internal recipient — 「お疲れ様です」 is OK as opener (uchi), 「お世話になっております」 is for external.",
+          "kind" : "note"
+        }
+      ],
+      "target_tag" : "ja"
+    },
+    {
+      "preset_id" : "manager",
+      "rules" : [
+        {
+          "body" : "「수고하세요 \/ 수고하셨습니다」 from a junior to a 상사. Korean linguistics consensus: it sounds presumptuous from below to above.",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "「안녕하세요」 \/ 「말씀드립니다」 \/ 「확인 부탁드립니다」 for openings and asks.",
+          "kind" : "use"
+        },
+        {
+          "body" : "Lock 종결어미 to 합니다체 throughout the message; do NOT mix 해요체 within the same message.",
+          "kind" : "note"
+        },
+        {
+          "body" : "Generic job titles as direct vocatives (「팀장」 alone). Use 「팀장님」 with -님, or omit the vocative entirely.",
+          "kind" : "avoid"
+        }
+      ],
+      "target_tag" : "ko"
+    },
+    {
+      "preset_id" : "senior",
+      "rules" : [
+        {
+          "body" : "Mixing 합니다체 and 해요체 within ONE message. Concrete: do NOT pair 감사합니다 with 됐어요, or 합니다 with 해요, in the same output. Pick ONE 종결어미 style and lock it for every sentence. Common failure to avoid: 「감사합니다 ... 도움이 됐어요」 — the second sentence must match the first.",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "해요체 reads warmer to a 선배\/senior you have rapport with; 합니다체 reads more formal\/distant. Pick one based on the source's register and lock it for the entire message.",
+          "kind" : "prefer"
+        },
+        {
+          "body" : "「수고하세요 \/ 수고하셨습니다」 — Korean linguistics consensus: it sounds presumptuous from junior to senior even when the relationship is friendly.",
+          "kind" : "avoid"
+        }
+      ],
+      "target_tag" : "ko"
+    },
+    {
+      "preset_id" : "parent",
+      "rules" : [
+        {
+          "body" : "Family register: 「お母さん／お父さん」 (or the form the source already uses — kāsan, mama, oyaji, etc.; preserve it).",
+          "kind" : "use"
+        },
+        {
+          "body" : "敬語 to a parent. 丁寧語 (です・ます) is fine when the source is gentle\/considerate; 普通形 is fine when the source is casual. Never 謙譲語.",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "「お疲れ様です」 to a parent — that's a workplace marker, not family register.",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "Short, warm, particle-rich sentences (〜よ、〜ね、〜から). Family-talk feel.",
+          "kind" : "prefer"
+        }
+      ],
+      "target_tag" : "ja"
+    },
+    {
+      "preset_id" : "client",
+      "rules" : [
+        {
+          "body" : "「いつもお世話になっております」 or 「お世話になっております」 as the opener for external recipients.",
+          "kind" : "use"
+        },
+        {
+          "body" : "「お疲れ様です」 — that is internal-only (uchi); using it to a 社外 recipient is a register break.",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "和語・漢語 over needless カタカナ英語. e.g. 「資料」「プレゼン資料」「スライド」 instead of 「デッキ」, 「打ち合わせ」 instead of 「ミーティング」 when both fit.",
+          "kind" : "prefer"
+        }
+      ],
+      "target_tag" : "ja"
+    },
+    {
+      "preset_id" : "formalLetter",
+      "rules" : [
+        {
+          "body" : "「敬啟者」 as the salutation when the recipient is unnamed. If named, use 「XXX先生／女士 鈞鑒」 or 「XXX先生／女士 道鑒」.",
+          "kind" : "use"
+        },
+        {
+          "body" : "「尊敬的XXX」 — that is a Mainland calque from English «Dear». In zh-Hant formal correspondence it reads as translation-ese.",
+          "kind" : "avoid"
+        },
+        {
+          "body" : "「貴公司」「敝公司」 in full. Avoid 「貴司」「敝司」 — those are Mainland-style abbreviations and feel out of register in zh-Hant formal letters.",
+          "kind" : "use"
+        },
+        {
+          "body" : "Closing pair 「此致／敬禮」 or 「耑此 順頌時祺」 \/ 「順頌商祺」 depending on context.",
+          "kind" : "use"
+        },
+        {
+          "body" : "Numbers in formal Taiwanese letters are conventionally written as 國字大寫 (壹貳參) only for legal\/contract amounts; ordinary dates may stay in 阿拉伯數字 or 國字小寫 (一二三). Match the source's convention; do not promote to 大寫 unless the source already uses it.",
+          "kind" : "note"
+        }
+      ],
+      "target_tag" : "zh-Hant"
+    }
+  ],
+  "version" : 1
+}

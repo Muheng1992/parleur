@@ -1,0 +1,22 @@
+{
+  "target_tag": "ko",
+  "version": 1,
+  "entries": [
+    {
+      "id": "ko.ship_software",
+      "keywords": [
+        "ship ",
+        "ship.",
+        "ship,",
+        "ships",
+        "shipping",
+        "shipped",
+        "Ship ",
+        "ship it",
+        "ship the",
+        "ship by"
+      ],
+      "body": "\"Ship\" 은 context 에 따라 의미가 다름. 소프트웨어 / 제품 /\n릴리스 / 비즈니스 맥락에서 ship = 출시 / 릴리스 / 발매.\n「배송 / 보내다」 는 택배 / 물류 의미일 때만 사용.\nCRITICAL — 다음 패턴은 반드시 출시 계열로 옮길 것:\n  We need to ship by ...        →  ... 까지 출시해야 한다\n  ship the feature              →  기능을 출시 / 릴리스하다\n  ship it                       →  출시하자 / 그냥 내보내자\n  ship date                     →  출시일 / 릴리스 날짜\nABSOLUTELY NEVER:\n  \"We need to ship\"  →  ❌ 배송해야 한다\n                        ❌ 보내야 한다 (이건 message\n                           발송 의미일 때만)"
+    }
+  ]
+}

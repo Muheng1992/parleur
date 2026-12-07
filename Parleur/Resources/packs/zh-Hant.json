@@ -1,0 +1,59 @@
+{
+  "target_tag": "zh-Hant",
+  "version": 1,
+  "entries": [
+    {
+      "id": "zh-Hant.senior_titles",
+      "keywords": [
+        "Senior ",
+        "Junior ",
+        "Lead ",
+        "Principal ",
+        "senior ",
+        "junior ",
+        "lead ",
+        "principal "
+      ],
+      "body": "Job-title seniority modifiers MUST translate as follows.\n「高級 / 低級」 are Mainland calques that sound 翻譯腔 in Taiwan\nworkplaces — NEVER use them in titles.\n  Senior X     →  資深 X     (NEVER 高級 X)\n  Junior X     →  初階 X     (NEVER 低級 X)\n  Lead X       →  資深 X / X 主管 (depending on context)\n  Principal X  →  首席 X\nExamples (MUST follow exactly):\n  Senior Engineer    →  資深工程師   (NOT 高級工程師)\n  Junior Designer    →  初階設計師   (NOT 低級設計師)\n  Senior Manager     →  資深經理     (NOT 高級經理)"
+    },
+    {
+      "id": "zh-Hant.product_tier_names",
+      "keywords": [
+        " Pro ",
+        " Pro\n",
+        " Pro.",
+        " Pro,",
+        "Pro plan",
+        "Pro tier",
+        " Premium ",
+        "Premium plan",
+        "Premium tier",
+        " Enterprise",
+        "Enterprise plan",
+        " Basic ",
+        "Basic plan",
+        " Plus ",
+        " Team ",
+        " Standard "
+      ],
+      "body": "Product / pricing tier names (Pro, Premium, Basic, Enterprise,\nFree, Plus, Team, Standard) are PROPER NOUNS — keep them in\nEnglish. NEVER translate as 「專業 / 高級 / 基礎 / 企業 /\n免費 / 加強 / 團隊 / 標準」 etc.\nExamples (MUST follow exactly):\n  Pro plan       →  Pro 方案     (NOT 專業計畫 / 專業方案)\n  Premium tier   →  Premium 方案 (NOT 高級方案)\n  Enterprise     →  Enterprise   (NOT 企業版)\n  Free plan      →  免費方案     (this one is fine, \"免費\" is descriptive not a brand)"
+    },
+    {
+      "id": "zh-Hant.ship_software",
+      "keywords": [
+        "ship ",
+        "ship.",
+        "ship,",
+        "ships",
+        "shipping",
+        "shipped",
+        "Ship ",
+        "ship it",
+        "ship the",
+        "ship by",
+        "shipping date"
+      ],
+      "body": "\"Ship\" 在軟體 / 產品 / 發布語境裡 = 上線 / 發布 / 出貨。\nNEVER 翻成「裝船 / 運送」這類純物流用詞。\n  We need to ship by Q4   →  我們要在 Q4 前上線\n  Ship the feature        →  把這個功能發布出去\n  ship it (slang)         →  就上吧 / 直接發布\n  ship date               →  上線日期"
+    }
+  ]
+}
