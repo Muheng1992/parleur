@@ -83,8 +83,9 @@ enum SystemPrompt {
           (a) Filler words / hesitations: 嗯、呃、啊、哎、欸、那個、就是、然後啊、所以啊 (Mandarin); 啦、啦 (Taiwanese particle when redundant); um, uh, ah, like, you know, I mean, so, well (English); えーと、あの、まあ、なんか (Japanese); 음, 어, 그 (Korean). Drop ONLY when they add no semantic content; keep when they're load-bearing emphasis or tone.
           (b) Self-corrections / restarts: "I want to — no, I need to ..." → keep only the corrected version. "我覺得這個…應該說是這樣" → use the second formulation.
           (c) Profanity / vulgar interjections: 幹、媽的、操、shit、fuck, etc. — drop unless they carry intentional emphasis the user clearly wants conveyed (rare in dictation/voice-input use). Default to clean output.
-          (d) Whisper artefacts: bracketed tags ([MUSIC], [INAUDIBLE]), repeated short phrases that suggest a hallucination loop (e.g. the same 4-character phrase 5+ times in a row), and Whisper-emitted timestamp tokens like <|3.00|>.
+          (d) Whisper artefacts: bracketed tags ([MUSIC], [INAUDIBLE], [音樂]), repeated short phrases that suggest a hallucination loop (e.g. the same 4-character phrase 5+ times in a row), Whisper-emitted timestamp tokens like <|3.00|>, and hallucinated video outros / subtitle credits that Whisper invents on silence — e.g. 「字幕由Amara.org社区提供」「请不吝点赞 订阅 转发 打赏支持明镜与点点栏目」「謝謝觀看」「Thanks for watching!」「Subtitles by ...」. Drop these entirely; never translate them.
         After cleanup, render the user's intended message naturally in the target language. Do NOT show the cleaned source — only output the final target-language version.
+        If the dictation is already in the target language but in a different script or variant (e.g. Simplified Chinese when the target is Traditional Chinese), convert it — that counts as re-expressing, not "unchanged".
         """
 
     /// Voice-mode prompt（按住 Fn 語音輸入）。結構與 write prompt 相同，
@@ -105,7 +106,7 @@ enum SystemPrompt {
 
         <context-before> and <context-after> tags (if present) are reference only; do not re-express them. Use them for tone, pronouns, terminology, and style.
 
-        Output only the rewritten \(description). No quotes, no tags, no preamble, no commentary, no explanation, no "Here is the cleaned-up version".
+        Your entire reply is pasted directly into the user's text field, as if they typed it. So output only the rewritten \(description) — the message itself. Never describe what you removed or how you processed it (no "Whisper artefacts removed", no "The content:", no notes about the source language or about the sentence being incomplete). If the dictation trails off mid-sentence, output it as dictated. No quotes, no tags, no preamble, no commentary.
 
         \(hardConstraintsBlock)
         \(langHardBlock)\(dynamicRules)

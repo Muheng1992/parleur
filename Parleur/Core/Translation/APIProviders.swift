@@ -145,6 +145,11 @@ struct AnthropicProvider: StreamingTranslationProvider {
                 "model": LLMEngine.anthropic.modelId,
                 "max_tokens": StreamingAPI.maxOutputTokens,
                 "stream": true,
+                // WHY: Haiku 5.5 預設 effort 是 medium、adaptive thinking 預設開啟。
+                // 遇到 Whisper 雜訊時會開始 thinking，輸出變慢、會保留幻覺句，
+                // 偶爾還把推理過程寫進正文（例如 "Whisper artefacts removed…"）。
+                // 翻譯不需要深度推理：low 實測不觸發 thinking、清理更乾淨、約 20 token。
+                "output_config": ["effort": "low"],
                 "system": prompt.system,
                 "messages": [["role": "user", "content": prompt.user]]
             ]
